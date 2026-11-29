@@ -5,7 +5,7 @@ const formLoadTime = Date.now();
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
-  const honeypot = document.getElementById('company').value;
+  const honeypot = document.getElementById('website').value;
   const timeElapsed = Date.now() - formLoadTime;
 
   if (honeypot.trim() !== '' || timeElapsed < 3000) {
