@@ -1,24 +1,22 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 const formLoadTime = Date.now();
+const timeInput = document.createElement('input');
+timeInput.type = 'hidden';
+timeInput.name = 'form_loaded_at';
+timeInput.value = formLoadTime;
+form.appendChild(timeInput);
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
-  const honeypot = document.getElementById('website').value;
-  const timeElapsed = Date.now() - formLoadTime;
-
-  if (honeypot.trim() !== '' || timeElapsed < 3000) {
+  const honeypot = form.querySelector('[name="website"], [name="company_website"], [name="honeypot"]');
+  if (honeypot?.value.trim() || Date.now() - formLoadTime < 3000) {
+    form.reset();
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.className = 'form-status form-status--success';
     return;
   }
-
-  const timeInput = document.createElement('input');
-  timeInput.type = 'hidden';
-  timeInput.name = 'form_loaded_at';
-  timeInput.value = formLoadTime;
-  form.appendChild(timeInput);
 
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
@@ -49,4 +47,3 @@ form.addEventListener('submit', async (event) => {
     button.disabled = false;
   }
 });
-
